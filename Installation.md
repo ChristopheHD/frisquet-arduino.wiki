@@ -1,0 +1,24 @@
+Les pages suivantes expliquent comment utiliser les différents codes qui se trouvent dans ce github afin de piloter sa chaudière Frisquet compatible Eco Radio System avec un système domotique.
+
+Voici les grandes étapes à réaliser : 
+1. Construire ou récupérer un RFLink
+2. Récupérer l'identifiant du thermostat d'origine
+3. Configurer le RFLink
+4. Configurer la box domotique
+# Construire ou récupérer un RFLink
+Pour obtenir un RFlink, vous avez 2 choix : 
+* en construire un vous-même ([tutoriel en français](https://easydomoticz.com/rflink-un-module-433mhz-arduino-mega-partie-1-le-materiel/))
+* en acheter un déjà fait sur le bon coin (environ 40€)
+# Récupérer l'identifiant du thermostat d'origine
+Brancher le RFLink à un ordinateur.
+Installer le logiciel Arduino IDE sur l'ordinateur et le lancer. Les actions suivantes doivent être réalisées au travers de ce logiciel
+Ouvrir le fichier [frisquet-ERS-decode](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode/frisquet-ERS-decode.ino).
+Compiler et charger le fichier dans l'Arduino (CTRL+U).
+Ouvrir le moniteur série et régler la vitesse sur 57600.
+Changer la consigne sur le thermostat d'origine pour provoquer l'émission d'une trame.
+Les trames du thermostat d'origine s'affichage sur le moniteur série et permettent de récupérer l'identifiant du thermostat comme dans l'exemple suivant : 
+
+Bien noter l'identifiant pour la partie suivante du tutoriel.
+# Configurer le RFLink
+Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
+Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino).
