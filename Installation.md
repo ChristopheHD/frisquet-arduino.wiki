@@ -22,6 +22,7 @@ Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
 * Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino)
 * A la 9ème ligne du fichier, remplacer la partie "0x7E, 0xFF, 0xFF" par l'identifiant de votre chaudière
 * Compiler et charger le fichier dans l'Arduino (CTRL+U)
+
 Tester en réalisant les opérations suivantes :
 * Ouvrir le moniteur série et régler la vitesse sur 57600.
 * Dans le moniteur série, taper la commande suivante : `ERS 3 30`
@@ -41,6 +42,7 @@ Créer un objet script. Dans cet objet script, créer une commande avec la confi
 * Type = Action | Défaut
 * Requête : Créer un nouveau script et y copier le fichier [ERS.py](https://github.com/ChristopheHD/frisquet-arduino/blob/main/ERS.py)
 * Requête : Modifier l'appel du script en lui passant en paramètre la puissance du thermostat et le mode du thermostat (Exemple : `/var/www/html/plugins/script/data/ERS.py #[Maison][Thermostat][Puissance]# #[Maison][Thermostat][Mode]#`)
+
 Il faut ensuite modifier le script pour le connecter à votre RFLink. Pour cela : 
 * Brancher le RFLink à la box Jeedom
 * En ligne de commande sur la box, faire `lsusb -l`
