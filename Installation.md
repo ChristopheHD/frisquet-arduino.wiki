@@ -12,13 +12,19 @@ Pour obtenir un RFlink, vous avez 2 choix :
 # Récupérer l'identifiant du thermostat d'origine
 Brancher le RFLink à un ordinateur.
 Installer le logiciel Arduino IDE sur l'ordinateur et le lancer. Les actions suivantes doivent être réalisées au travers de ce logiciel
-Ouvrir le fichier [frisquet-ERS-decode](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode/frisquet-ERS-decode.ino).
-Compiler et charger le fichier dans l'Arduino (CTRL+U).
-Ouvrir le moniteur série et régler la vitesse sur 57600.
-Changer la consigne sur le thermostat d'origine pour provoquer l'émission d'une trame.
-Les trames du thermostat d'origine s'affichage sur le moniteur série et permettent de récupérer l'identifiant du thermostat comme dans l'exemple suivant : 
-
-Bien noter l'identifiant pour la partie suivante du tutoriel.
+* Ouvrir le fichier [frisquet-ERS-decode](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode/frisquet-ERS-decode.ino).
+* Compiler et charger le fichier dans l'Arduino (CTRL+U).
+* Ouvrir le moniteur série et régler la vitesse sur 57600.
+* Changer la consigne sur le thermostat d'origine pour provoquer l'émission d'une trame.
+Les trames du thermostat d'origine s'affichage sur le moniteur série et permettent de récupérer l'identifiant du thermostat. Bien noter l'identifiant pour la partie suivante du tutoriel.
 # Configurer le RFLink
 Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
-Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino).
+* Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino)
+* A la 9ème ligne du fichier, remplacer la partie "0x7E, 0xFF, 0xFF" par l'identifiant de votre chaudière
+* Compiler et charger le fichier dans l'Arduino (CTRL+U)
+* Tester en réalisant les opérations suivantes :
+** Ouvrir le moniteur série et régler la vitesse sur 57600.
+** Dans le moniteur série, taper la commande suivante : `ERS 3 30`
+** La chaudière doit démarrer et réguler la température de l'eau à 30 degrés
+# Configurer la box domotique
+## Jeedom
