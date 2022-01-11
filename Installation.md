@@ -23,8 +23,8 @@ Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
 * A la 9ème ligne du fichier, remplacer la partie "0x7E, 0xFF, 0xFF" par l'identifiant de votre chaudière
 * Compiler et charger le fichier dans l'Arduino (CTRL+U)
 * Tester en réalisant les opérations suivantes :
-** Ouvrir le moniteur série et régler la vitesse sur 57600.
-** Dans le moniteur série, taper la commande suivante : `ERS 3 30`
-** La chaudière doit démarrer et réguler la température de l'eau à 30 degrés
+> * Ouvrir le moniteur série et régler la vitesse sur 57600.
+> * Dans le moniteur série, taper la commande suivante : `ERS 3 30`
+> * La chaudière doit démarrer et réguler la température de l'eau à 30 degrés
 # Configurer la box domotique
 ## Jeedom
