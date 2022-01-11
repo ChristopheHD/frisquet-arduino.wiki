@@ -16,9 +16,11 @@ Avantages :
 
 Inconvénients : 
 * Compliqué à mettre en place
-* Nécessite une alimentation et une communication pour le module
+* Nécessite une alimentation pour le module choisi
+* Nécessite la mise en place d'un protocole de communication avec le module ESP32 ou Arduino
 # Connexion par simulation d'Eco Radio System
 Un module RFLink simule les trames émises par le thermostat. L'implémentation de cette solution est décrite dans ce dépôt.
+
 Avantages : 
 * Régulation complète de la température
 * Connexion sans-fil
