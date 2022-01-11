@@ -22,9 +22,35 @@ Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
 * Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino)
 * A la 9ème ligne du fichier, remplacer la partie "0x7E, 0xFF, 0xFF" par l'identifiant de votre chaudière
 * Compiler et charger le fichier dans l'Arduino (CTRL+U)
-* Tester en réalisant les opérations suivantes :
-> * Ouvrir le moniteur série et régler la vitesse sur 57600.
-> * Dans le moniteur série, taper la commande suivante : `ERS 3 30`
-> * La chaudière doit démarrer et réguler la température de l'eau à 30 degrés
+Tester en réalisant les opérations suivantes :
+* Ouvrir le moniteur série et régler la vitesse sur 57600.
+* Dans le moniteur série, taper la commande suivante : `ERS 3 30`
+* La chaudière doit démarrer et réguler la température de l'eau à 30 degrés
 # Configurer la box domotique
 ## Jeedom
+La configuration de Jeedom nécessite 2 plugins : Thermostat et Script
+La configuration de Jeedom se fait en 2 étapes : 
+* Création du thermostat
+* Création du script
+* Configuration du thermostat
+### Création du thermostat
+Créer un objet thermostat avec les configurations de mode et de température que vous souhaitez.
+### Création du script
+Créer un objet script. Dans cet objet script, créer une commande avec la configuration suivante : 
+* Type script = Script
+* Type = Action | Défaut
+* Requête : Créer un nouveau script et y copier le fichier [ERS.py](https://github.com/ChristopheHD/frisquet-arduino/blob/main/ERS.py)
+* Requête : Modifier l'appel du script en lui passant en paramètre la puissance du thermostat et le mode du thermostat (Exemple : `/var/www/html/plugins/script/data/ERS.py #[Maison][Thermostat][Puissance]# #[Maison][Thermostat][Mode]#`)
+Il faut ensuite modifier le script pour le connecter à votre RFLink. Pour cela : 
+* Brancher le RFLink à la box Jeedom
+* En ligne de commande sur la box, faire `lsusb -l`
+* Récupérer l'identifiant du RFLink de type `/dev/ttyUSBX`
+* Retourner dans l'objet script et modifier la ligne 17 du script pour y mettre le bon identifiant du RFLink
+### Configuration du Thermostat
+Dans l'objet thermostat, il faut réaliser la configuration spécifique suivante : 
+* Onglet Actions, rajouter les actions de chauffage et d'arrêt, ces actions doivent appeler la commande du script précédemment réalisé
+* Onglet Avancée, rajouter un cron de répétition de commande toutes les 5 minutes
+* Onglet Avancée, configurer le cycle sur 15 minutes
+* Onglet Avancée, configurer le temps de chauffe minimum à 23% du cycle
+* Onglet Avancée, configurer le seuil de cycle où le chauffage est considéré comme chaud à 25%
+* Onglet Avancée, activer le PID et l'auto-apprentissage
