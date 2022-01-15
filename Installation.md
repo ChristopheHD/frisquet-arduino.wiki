@@ -53,6 +53,4 @@ Dans l'objet thermostat, il faut réaliser la configuration spécifique suivante
 * Onglet Actions, rajouter les actions de chauffage et d'arrêt, ces actions doivent appeler la commande du script précédemment réalisé
 * Onglet Avancée, rajouter un cron de répétition de commande toutes les 5 minutes
 * Onglet Avancée, configurer le cycle sur 15 minutes
-* Onglet Avancée, configurer le temps de chauffe minimum à 23% du cycle
-* Onglet Avancée, configurer le seuil de cycle où le chauffage est considéré comme chaud à 25%
 * Onglet Avancée, activer le PID et l'auto-apprentissage
