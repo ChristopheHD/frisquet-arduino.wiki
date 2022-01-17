@@ -6,7 +6,7 @@ Voici les grandes étapes à réaliser :
 3. Configurer le RFLink
 4. Configurer la box domotique
 # Construire ou récupérer un RFLink
-Pour obtenir un RFlink, vous avez 2 choix : 
+Pour obtenir un RFlink 433.42 Mhz, vous avez 2 choix : 
 * en construire un vous-même ([tutoriel en français](https://easydomoticz.com/rflink-un-module-433mhz-arduino-mega-partie-1-le-materiel/))
 * en acheter un déjà fait sur le bon coin (environ 40€)
 # Récupérer l'identifiant du thermostat d'origine
