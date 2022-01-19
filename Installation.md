@@ -35,7 +35,7 @@ La configuration de Jeedom se fait en 2 étapes :
 * Création du script
 * Configuration du thermostat
 ### Création du thermostat
-Créer un objet thermostat avec les configurations de mode et de température que vous souhaitez.
+Créer un objet thermostat. Cet objet thermostat doit avoir 3 modes : Confort, Eco et Hors gel. Vous pouvez définir les températures de consigne que vous souhaitez pour ces modes.
 ### Création du script
 Créer un objet script. Dans cet objet script, créer une commande avec la configuration suivante : 
 * Type script = Script
