@@ -6,7 +6,7 @@ Voici les grandes étapes à réaliser :
 3. Configurer le RFLink
 4. Configurer la box domotique
 # Construire ou récupérer un RFLink
-Pour obtenir un RFlink 433.42 Mhz, vous avez 2 choix : 
+Pour obtenir un RFlink 433.42 Mhz, vous pouvez : 
 * en acheter un en kit : [NODO Shop](https://www.nodo-shop.nl/en/rflink-/195-rflink-43342-somfy-rts-arduino-antenne-usb-cable.html)
 * en acheter un déjà fait sur le bon coin
 * en construire un vous-même ([tutoriel en français](https://easydomoticz.com/rflink-un-module-433mhz-arduino-mega-partie-1-le-materiel/))
