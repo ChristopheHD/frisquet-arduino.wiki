@@ -7,8 +7,11 @@ Voici les grandes étapes à réaliser :
 4. Configurer la box domotique
 # Construire ou récupérer un RFLink
 Pour obtenir un RFlink 433.42 Mhz, vous avez 2 choix : 
+* en acheter un en kit : [NODO Shop](https://www.nodo-shop.nl/en/rflink-/195-rflink-43342-somfy-rts-arduino-antenne-usb-cable.html)
+* en acheter un déjà fait sur le bon coin
 * en construire un vous-même ([tutoriel en français](https://easydomoticz.com/rflink-un-module-433mhz-arduino-mega-partie-1-le-materiel/))
-* en acheter un déjà fait sur le bon coin (environ 40€)
+
+Attention, le module RFLink doit être en 433.42 MHz (433.425 MHz) précisément, ce qui n'est pas la fréquence la plus courante dans cette bande. En particulier, un module en 433.92 MHz ne conviendra pas !
 # Récupérer l'identifiant du thermostat d'origine
 Brancher le RFLink à un ordinateur.
 Installer le logiciel Arduino IDE sur l'ordinateur et le lancer. Les actions suivantes doivent être réalisées au travers de ce logiciel
