@@ -22,6 +22,7 @@ Installer le logiciel Arduino IDE sur l'ordinateur et le lancer. Les actions sui
 Les trames du thermostat d'origine s'affichage sur le moniteur série et permettent de récupérer l'identifiant du thermostat. Bien noter l'identifiant pour la partie suivante du tutoriel.
 # Configurer le RFLink
 Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
+* Installer la bibliothèque SerialTerminal
 * Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino) (ou [frisquet-ERS-command-transceiver](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command-transceiver.ino) si vous avez acheter le kit Nodo).
 * A la 9ème ligne du fichier, remplacer la partie "0x7E, 0xFF, 0xFF" par l'identifiant de votre chaudière
 * Compiler et charger le fichier dans l'Arduino (CTRL+U)
