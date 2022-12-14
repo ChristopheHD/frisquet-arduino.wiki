@@ -52,19 +52,7 @@ Il faut ensuite modifier le script pour le connecter à votre RFLink. Pour cela 
 * En ligne de commande sur la box, faire `lsusb -l`
 * Récupérer l'identifiant du RFLink de type `/dev/ttyXXXX` en réalisant une des actions suivantes :
   * Lancer la commande suivante : `lsusb -l`
-  * Lancer le script ci-dessous
-
-    #!/bin/bash
-    for sysdevpath in $(find /sys/bus/usb/devices/usb*/ -name dev); do
-        (
-            syspath="${sysdevpath%/dev}"
-            devname="$(udevadm info -q name -p $syspath)"
-            [[ "$devname" == "bus/"* ]] && exit
-            eval "$(udevadm info -q property --export -p $syspath)"
-            [[ -z "$ID_SERIAL" ]] && exit
-            echo "/dev/$devname - $ID_SERIAL"
-        )
-    done
+  * Lancer le script suivant :
 
 * Retourner dans l'objet script et modifier la ligne 17 du script pour y mettre le bon identifiant du RFLink
 ### Configuration du Thermostat
