@@ -50,7 +50,20 @@ Créer un objet script. Dans cet objet script, créer une commande avec la confi
 Il faut ensuite modifier le script pour le connecter à votre RFLink. Pour cela : 
 * Brancher le RFLink à la box Jeedom
 * En ligne de commande sur la box, faire `lsusb -l`
-* Récupérer l'identifiant du RFLink de type `/dev/ttyUSBX`
+* Récupérer l'identifiant du RFLink de type `/dev/ttyXXXX` en lançant une des commandes suivantes :
+** `lsusb -l`
+** `#!/bin/bash
+
+for sysdevpath in $(find /sys/bus/usb/devices/usb*/ -name dev); do
+    (
+        syspath="${sysdevpath%/dev}"
+        devname="$(udevadm info -q name -p $syspath)"
+        [[ "$devname" == "bus/"* ]] && exit
+        eval "$(udevadm info -q property --export -p $syspath)"
+        [[ -z "$ID_SERIAL" ]] && exit
+        echo "/dev/$devname - $ID_SERIAL"
+    )
+done`
 * Retourner dans l'objet script et modifier la ligne 17 du script pour y mettre le bon identifiant du RFLink
 ### Configuration du Thermostat
 Dans l'objet thermostat, il faut réaliser la configuration spécifique suivante : 
