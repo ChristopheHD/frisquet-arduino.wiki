@@ -52,7 +52,7 @@ Il faut ensuite modifier le script pour le connecter à votre RFLink. Pour cela 
 * En ligne de commande sur la box, faire `lsusb -l`
 * Récupérer l'identifiant du RFLink de type `/dev/ttyXXXX` en réalisant une des actions suivantes :
   * Lancer la commande suivante : `lsusb -l`
-  * Lancer le script suivant :
+  * Lancer le script suivant : [get_device.sh](https://github.com/ChristopheHD/frisquet-arduino/blob/main/get_device.sh)
 
 * Retourner dans l'objet script et modifier la ligne 17 du script pour y mettre le bon identifiant du RFLink
 ### Configuration du Thermostat
