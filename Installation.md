@@ -47,14 +47,6 @@ Créer un objet script. Dans cet objet script, créer une commande avec la confi
 * Requête : Créer un nouveau script et y copier le fichier [ERS.py](https://github.com/ChristopheHD/frisquet-arduino/blob/main/ERS.py)
 * Requête : Modifier l'appel du script en lui passant en paramètre la puissance du thermostat et le mode du thermostat (Exemple : `/var/www/html/plugins/script/data/ERS.py #[Maison][Thermostat][Puissance]# #[Maison][Thermostat][Mode]#`)
 
-Il faut ensuite modifier le script pour le connecter à votre RFLink. Pour cela : 
-* Brancher le RFLink à la box Jeedom
-* En ligne de commande sur la box, faire `lsusb -l`
-* Récupérer l'identifiant du RFLink de type `/dev/ttyXXXX` en réalisant une des actions suivantes :
-  * Lancer la commande suivante : `lsusb -l`
-  * Lancer le script suivant : [get_device.sh](https://github.com/ChristopheHD/frisquet-arduino/blob/main/get_device.sh)
-
-* Retourner dans l'objet script et modifier la ligne 17 du script pour y mettre le bon identifiant du RFLink
 ### Configuration du Thermostat
 Dans l'objet thermostat, il faut réaliser la configuration spécifique suivante : 
 * Onglet Actions, rajouter les actions de chauffage et d'arrêt, ces actions doivent appeler la commande du script précédemment réalisé
