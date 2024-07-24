@@ -9,7 +9,7 @@ Créer un objet thermostat. Cet objet thermostat doit avoir 3 modes : Confort, E
 Créer un objet script. Dans cet objet script, créer une commande avec la configuration suivante : 
 * Type script = Script
 * Type = Action | Défaut
-* Requête : Créer un nouveau script et y copier le fichier [ERS.py](https://github.com/ChristopheHD/frisquet-arduino/blob/main/ERS.py)
+* Requête : Créer un nouveau script et y copier le fichier [ERS_jeedom.py](https://github.com/ChristopheHD/frisquet-arduino/blob/main/ERS_jeedom.py)
 * Requête : Modifier l'appel du script en lui passant en paramètre la puissance du thermostat et le mode du thermostat (Exemple : `/var/www/html/plugins/script/data/ERS.py #[Maison][Thermostat][Puissance]# #[Maison][Thermostat][Mode]#`)
 
 # Configuration du Thermostat
