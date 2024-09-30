@@ -12,7 +12,12 @@ A ce stade de la configuration, la chaudière est pilotable en appelant le servi
 * Créer une entrée de type de nombre
 * Créer une automatisation qui, toutes les 5 minutes, va appeler le service ers_set_temp
 
-![image](https://github.com/user-attachments/assets/b2b9211e-ac8f-4d16-8179-deb04fe210f1)
+```
+data:
+  puissance: "{{ states('input_number.hydromotrix') }}"
+  mode: "{{ state_attr('climate.thermostat', 'preset_mode') }}"
+action: pyscript.ers_set_temp
+```
 
 # Thermostat
 Il est possible d'utiliser n'importe quel thermostat de type PID. Je vous conseille le complexe mais puissant [Versatile Thermostat](https://github.com/jmcollin78/versatile_thermostat)
