@@ -7,7 +7,7 @@ Avantages :
 * Peu coûteux
 
 Inconvénients :
-* Pas de régulation de la température
+* Pas de régulation de la température (sauf si autres détecteurs température externe et interne et programme par exemple LUA - simple à mettre en place)
 # Connexion par remplacement d'Eco Radio System
 Un module ESP32 ou Arduino est branché directement à la place de l'antenne de la chaudière afin de simuler les trames reçues du thermostat.
 
