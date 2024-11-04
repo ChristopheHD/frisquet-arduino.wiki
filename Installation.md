@@ -15,7 +15,7 @@ Attention, le module RFLink doit être en 433.42 MHz (433.425 MHz) précisément
 # Récupérer l'identifiant du thermostat d'origine
 Brancher le RFLink à un ordinateur.
 Installer le logiciel Arduino IDE sur l'ordinateur et le lancer. Les actions suivantes doivent être réalisées au travers de ce logiciel
-* Ouvrir le fichier [frisquet-ERS-decode](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode/frisquet-ERS-decode.ino) (ou [frisquet-ERS-decode-transceiver](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode/frisquet-ERS-decode-transceiver.ino) si vous avez achetez le kit Nodo).
+* Ouvrir le fichier [frisquet-ERS-decode](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode/frisquet-ERS-decode.ino) (ou [frisquet-ERS-decode-transceiver](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-decode-transceiver/frisquet-ERS-decode-transceiver.ino) si vous avez achetez le kit Nodo).
 * Compiler et charger le fichier dans l'Arduino (CTRL+U).
 * Ouvrir le moniteur série et régler la vitesse sur 57600.
 * Changer la consigne sur le thermostat d'origine pour provoquer l'émission d'une trame.
@@ -23,7 +23,7 @@ Les trames du thermostat d'origine s'affichage sur le moniteur série et permett
 # Configurer le RFLink
 Les actions suivantes doivent être réalisées dans le logiciel Arduino IDE.
 * Installer la bibliothèque SerialTerminal
-* Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino) (ou [frisquet-ERS-command-transceiver](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command-transceiver.ino) si vous avez acheter le kit Nodo).
+* Ouvrir le fichier [frisquet-ERS-command](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command/frisquet-ERS-command.ino) (ou [frisquet-ERS-command-transceiver](https://github.com/ChristopheHD/frisquet-arduino/blob/main/frisquet-ERS-command-transceiver/frisquet-ERS-command-transceiver.ino) si vous avez acheter le kit Nodo).
 * A la 9ème ligne du fichier, remplacer la partie "0x7E, 0xFF, 0xFF" par l'identifiant de votre chaudière
 * Compiler et charger le fichier dans l'Arduino (CTRL+U)
 
